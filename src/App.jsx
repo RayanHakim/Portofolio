@@ -1,11 +1,20 @@
 import React, { useState, useEffect } from 'react';
 
+// --- IMPORT GAMBAR LOKAL (src/assets/) ---
+import imgSentimen from './assets/sentimen.png';
+import imgCms from './assets/cms-dinkominfostasandi.png';
+import imgPahlawan from './assets/pahlawan-mobile.jpg'; 
+import imgFlagfall from './assets/flagfall-arena.png';
+import imgCafe from './assets/cafe-purworejo.png';
+import imgEcommerce from './assets/ecommerce-analysis.png';
+
 const portfolioData = {
   name: "Rayan Luqman Hakim",
   role: "Informatics Engineering",
   githubUrl: "https://github.com/RayanHakim",
-  cvUrl: "./CV Rayan Luqman Hakim.pdf",    
-  portfolioUrl: "./Portfolio Rayan Luqman Hakim.pdf", // Link file portofolio
+  // Path dinamis dari folder public/ (Cocok untuk localhost & GitHub Pages)
+  cvUrl: `${import.meta.env.BASE_URL}CV Rayan Luqman Hakim.pdf`,    
+  portfolioUrl: `${import.meta.env.BASE_URL}Portofolio Rayan Luqman Hakim.pdf`, // Disesuaikan dengan nama file asli "Portofolio"
   
   about: "Mahasiswa Teknik Informatika dengan fokus pada Fullstack Development, Machine Learning (NLP), dan Quality Assurance. Berpengalaman mengembangkan aplikasi web, mobile, serta melakukan pengujian dan keamanan sistem melalui studi kasus nyata di instansi pemerintah. Memiliki minat dalam membangun solusi berbasis data dan meningkatkan kualitas serta keamanan perangkat lunak.",
 
@@ -13,7 +22,7 @@ const portfolioData = {
     {
       title: "Sentiment Analysis Dashboard",
       category: "MACHINE LEARNING",
-      thumbnail: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop",
+      thumbnail: imgSentimen,
       desc: "Aplikasi desktop (Tkinter) untuk analisis sentimen otomatis pada YouTube dan Instagram. Mengimplementasikan Hybrid Ensemble Model dengan Soft Voting.",
       tech: ["Python", "Tkinter", "Scikit-Learn", "NLTK"],
       repo: "https://github.com/RayanHakim/Skripsi-Analisis-Sentimen-Mobil-Listrik-Cina" 
@@ -21,7 +30,7 @@ const portfolioData = {
     {
       title: "Website CMS Dinkominfostasandi",
       category: "FULLSTACK DEV",
-      thumbnail: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200&auto=format&fit=crop",
+      thumbnail: imgCms,
       desc: "Digitalisasi layanan informasi publik Kabupaten Purworejo. Mempermudah akses data birokrasi secara real-time.",
       tech: ["Python", "Flask", "MySQL", "Bootstrap"],
       repo: "https://github.com/RayanHakim/DINKOMINFOSTASANDI_PURWOREJO_MAGANG"
@@ -29,10 +38,35 @@ const portfolioData = {
     {
       title: "Pahlawan Indonesia Mobile",
       category: "MOBILE DEV",
-      thumbnail: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?q=80&w=1200&auto=format&fit=crop",
+      thumbnail: imgPahlawan,
+      isMobileApp: true, // Flag khusus agar tampilan gambar portrait teratur rapi
       desc: "Aplikasi mobile edukatif berbasis Flutter. Mengintegrasikan autentikasi terenkripsi, SQLite, dan Sensor Gyroscope.",
       tech: ["Flutter", "Dart", "SQLite", "REST API"],
       repo: "https://github.com/RayanHakim/Project_Akhir_Mobile"
+    },
+    {
+      title: "Flagfall Arena",
+      category: "GAME DEV",
+      thumbnail: imgFlagfall,
+      desc: "Flagfall Arena is a 2D MOBA-inspired Capture the Flag game developed using Python and Pygame. It combines fast-paced gameplay with strategic combat, featuring multiple playable classes (Assassin, Knight, Tank, Wizard, Support), dynamic camera systems, AI-controlled bots, custom projectiles, respawn mechanics, and an immersive sound system.",
+      tech: ["Python", "Pygame", "OOP", "Game AI"],
+      repo: "https://github.com/RayanHakim/Flagfall-Arena" 
+    },
+    {
+      title: "Cafe Purworejo",
+      category: "FRONTEND DEV",
+      thumbnail: imgCafe,
+      desc: "A simple web platform designed to help local residents and tourists discover popular cafes in Purworejo. Features a categorized directory, automatic alphabetical sorting, responsive design, and official Instagram links. Built using React, Vite, and Tailwind CSS, integrated with GitHub Actions for automated CI/CD deployment on GitHub Pages.",
+      tech: ["React.js", "Vite", "Tailwind CSS", "GitHub Actions"],
+      repo: "https://github.com/RayanHakim/Cafe-Purworejo" 
+    },
+    {
+      title: "E-Commerce Analysis",
+      category: "DATA ANALYTICS",
+      thumbnail: imgEcommerce,
+      desc: "Interactive Executive Dashboard built with Power BI to transform raw e-commerce data into actionable insights. Implemented a Star Schema data model, cleaned data using Power Query, calculated dynamic business metrics (Total Revenue, Quantity Sold, Orders) via DAX measures, and created cross-filtering views for sales trends and product performance.",
+      tech: ["Power BI", "DAX", "Power Query", "Star Schema"],
+      repo: "https://github.com/RayanHakim/E-Commerce_Analysis" 
     },
     {
       title: "QA Automation Testing",
@@ -80,18 +114,24 @@ const portfolioData = {
       title: "Intermediate Associate Network Administrator",
       issuer: "Digital Talent Academy"
     },
-      {
+    {
       title: "Google AI Essentials Specialization",
       issuer: "Coursera"
     },
-     {
+    {
       title: "Intro to Machine Learning",
       issuer: "Kaggle"
     },
-     {
+    {
       title: "Intermediate Cybersecurity + AI Essentials - Google - Nasional",
       issuer: "Digital Talent Academy"
     },
+
+    {
+      title: "Master Class Quality Assurance",
+      issuer: "Gameloft"
+    },
+
     {
       title: "Web Development Fundamental",
       issuer: "IBM"
@@ -188,7 +228,6 @@ const TechMarqueeRow = ({ category, items, reverse }) => {
   );
 };
 
-
 // --- Komponen Grid Project Modern ---
 const ProjectGrid = ({ projects }) => (
   <div className="grid grid-cols-1 gap-12 sm:gap-16 px-4">
@@ -197,12 +236,15 @@ const ProjectGrid = ({ projects }) => (
         key={i}
         className="group relative flex flex-col lg:flex-row overflow-hidden bg-[#0a0214] border-2 border-[#450693] hover:border-[#FF3F7F] rounded-3xl transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_15px_40px_-10px_rgba(255,63,127,0.3)]"
       >
-        <div className="w-full lg:w-5/12 h-64 sm:h-96 lg:h-auto overflow-hidden relative border-b-2 lg:border-b-0 lg:border-r-2 border-[#450693] group-hover:border-[#FF3F7F] transition-colors duration-500">
-          <div className="absolute inset-0 bg-[#450693]/50 z-10 group-hover:bg-transparent transition-colors duration-500"></div>
+        {/* Container Gambar Project */}
+        <div className="w-full lg:w-5/12 min-h-[280px] max-h-[420px] lg:max-h-none overflow-hidden relative border-b-2 lg:border-b-0 lg:border-r-2 border-[#450693] group-hover:border-[#FF3F7F] transition-colors duration-500 flex items-center justify-center bg-[#05010a]">
+          <div className="absolute inset-0 bg-[#450693]/30 z-10 group-hover:bg-transparent transition-colors duration-500 pointer-events-none"></div>
           <img 
             src={project.thumbnail} 
             alt={project.title}
-            className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700" 
+            className={`w-full h-full grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 ${
+              project.isMobileApp ? "object-contain p-4 max-h-[380px]" : "object-cover"
+            }`} 
           />
           <div className="absolute bottom-0 left-0 w-full lg:w-2 lg:h-full h-2 bg-gradient-to-r lg:bg-gradient-to-b from-[#8C00FF] to-[#FF3F7F] z-20"></div>
         </div>
@@ -247,7 +289,6 @@ const ExperienceCard = ({ experience }) => (
     <div className="absolute left-[-14px] top-10 w-6 h-6 bg-[#0a0214] border-4 border-[#8C00FF] group-hover:border-[#FFC400] group-hover:bg-[#FFC400] group-hover:shadow-[0_0_15px_#FFC400] rounded-full transition-all duration-300"></div>
     
     <div className="bg-[#0e041d] border-2 border-[#450693] p-6 sm:p-12 rounded-2xl group-hover:border-[#8C00FF] transition-colors">
-      {/* Diperbaiki: Menggunakan flex-wrap dan penyesuaian gap agar tanggal tidak overflow */}
       <div className="flex flex-wrap lg:flex-row justify-between items-start lg:items-center gap-4 mb-6">
         <div className="min-w-0 flex-1">
           <h4 className="text-xl sm:text-3xl font-bold text-white mb-2 break-words">
@@ -344,24 +385,29 @@ export default function App() {
             >
               View Projects
             </a>
+            
+            {/* Tombol Download CV */}
             <a
               href={portfolioData.cvUrl}
+              download="CV Rayan Luqman Hakim.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              download 
-              className="w-full sm:w-auto px-10 py-5 bg-transparent text-white font-bold rounded-xl border-2 border-[#8C00FF] hover:bg-[#8C00FF]/10 transition-all duration-300 uppercase text-xs sm:text-sm tracking-widest"
+              className="w-full sm:w-auto px-10 py-5 bg-transparent text-white font-bold rounded-xl border-2 border-[#8C00FF] hover:bg-[#8C00FF]/10 transition-all duration-300 uppercase text-xs sm:text-sm tracking-widest text-center"
             >
               Download CV
             </a>
+            
+            {/* Tombol Download Portfolio */}
             <a
               href={portfolioData.portfolioUrl}
+              download="Portofolio Rayan Luqman Hakim.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              download 
-              className="w-full sm:w-auto px-10 py-5 bg-transparent text-[#FF3F7F] font-bold rounded-xl border-2 border-[#FF3F7F] hover:bg-[#FF3F7F]/10 transition-all duration-300 uppercase text-xs sm:text-sm tracking-widest"
+              className="w-full sm:w-auto px-10 py-5 bg-transparent text-[#FF3F7F] font-bold rounded-xl border-2 border-[#FF3F7F] hover:bg-[#FF3F7F]/10 transition-all duration-300 uppercase text-xs sm:text-sm tracking-widest text-center"
             >
               Download Portfolio
             </a>
+
             <a
               href={portfolioData.githubUrl}
               target="_blank"
@@ -426,7 +472,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* LICENSES & CERTIFICATIONS  */}
+        {/* LICENSES & CERTIFICATIONS */}
         <section id="certifications" className="max-w-7xl mx-auto px-4 sm:px-6 mb-24">
           <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6 mb-16 px-4 text-center sm:text-left">
             <h2 className="text-2xl sm:text-5xl lg:text-6xl font-black text-white uppercase tracking-tight break-words leading-tight">
@@ -434,7 +480,7 @@ export default function App() {
             </h2>
             <div className="h-1 flex-grow bg-gradient-to-r from-[#450693] to-transparent w-full sm:w-auto"></div>
           </div>
-          {/*  */}
+          
           <div className="grid grid-cols-1 gap-8 px-4 max-w-5xl mx-auto">
             {portfolioData.certifications.map((cert, i) => (
               <div key={i} className="bg-[#0e041d] border-2 border-[#450693] p-6 sm:p-10 rounded-2xl hover:border-[#FFC400] transition-all duration-300 group shadow-lg">

@@ -20,12 +20,6 @@ Aplikasi desktop berbasis Python untuk analisis sentimen otomatis:
 * **Model**: Hybrid Ensemble (Naive Bayes & Logistic Regression).
 * **NLP Pipeline**: Normalisasi slang, penanganan emoji, dan negasi.
 * **Tech**: Python, Scikit-Learn, Tkinter, NLTK.
-
-### 3. 🧪 QA Automation & Pentest
-Dokumentasi pengujian menyeluruh pada Web Portal pemerintahan:
-* **Automation**: UI Testing (Selenium), Unit Testing (Pytest), dan Load Testing (Locust) hingga 1000 users.
-* **Cybersecurity**: Audit keamanan terhadap Brute Force, XSS, dan SQL Injection.
-
 ---
 
 ## 🛠️ Tech Stack & Tools

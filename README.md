@@ -33,14 +33,12 @@ Dokumentasi pengujian menyeluruh pada Web Portal pemerintahan:
 * **Languages**: Python, JavaScript, PHP, C++, Dart.
 * **Frontend/Mobile**: React.js, Tailwind CSS, Flutter.
 * **Backend**: Flask, Laravel, Supabase, MySQL.
-* **QA & Tools**: Selenium, Pytest, Locust, Figma, Android Studio.
+* **Microsoft Power Platform**: Power Apps,Microsoft Lists,Power BI,SharePoint
 
 ---
 
 ## 🎓 Pendidikan & Sertifikasi
 * **S1 Teknik Informatika** - UPN "Veteran" Yogyakarta.
-* **English Proficiency Test (EPT)**: Skor 437.
-
 ---
 
 ## 🚀 Cara Menjalankan Project Secara Lokal
